@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngôi Làng Cổ Mộ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Reset cơ bản */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Poppins', sans-serif;
+    color:#fff;
+    background: url('bia-sach.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Overlay mờ */
+body::before {
+    content:"";
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.4);
+    z-index:-1;
+}
+
+/* Header */
+header {
+ text-align:center;
+    padding:60px 20px;
+    text-shadow:0 0 10px #ff4c4c,0 0 20px #ff4c4c;
+}
+
+header h1 {
+    font-size:3em;
+    color:#ffddcc;
+    text-shadow:0 0 10px #ff4c4c;
+}
+
+header p { 
+    margin-top:10px;
+    font-size:1.2em;
+    animation: fadeIn 1.5s forwards;
+}
+/* Container ảnh minh họa */
+.author-img-container {
+  text-align: center;
+  margin: 20px 0;
+}
+.author-img-container img {
+  max-width: 200px; /* điều chỉnh kích thước theo ý muốn */
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* Main content */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Scroll container cho các khung nội dung */
+
+/* Scroll containers cho 2 hàng */
+.scroll-container {
+  display: flex;
+  gap: 30px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.scroll-content {
+  display: flex;
+  gap: 30px;
+  animation: scrollLeft 30s linear infinite;
+}
+
+/* Hàng dưới chạy ngược chiều */
+.scroll-content.reverse {
+  animation-direction: reverse;
+}
+
+/* Animation scroll */
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Khung từng mục */
+.content-box {
+    flex: 0 0 400px;
+    background: rgba(0,0,0,0.5);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-right: 20px;
+    border: 2px solid rgba(255,165,0,0.3); /* viền cam nhẹ */
+}
+/* Hover khung: viền phát sáng cam */
+.content-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,140,0,0.8), 0 0 30px rgba(255,140,0,0.6);
+    border-color: rgba(255,140,0,1);
+}
+
+/* Tiêu đề h2 */
+.content-box h2 {
+    color: #FF8C00; /* cam tối */
+    font-family: Uncial Antiqua, serif;
+    font-weight: 700;
+    font-size: 1,6em;
+    text-shadow: 0 0 8px rgba(255,140,0,0.7);
+    margin-bottom: 15px;
+}
+
+/* Nội dung p */
+.content-box p {
+    font-style: italic;
+    font-family: 'Roboto Slab', serif;
+    line-height: 1.6;
+}
+
+/* Trích dẫn vẫn giữ hiện tại */
+.quote {
+    background: rgba(255,255,255,0.2);
+    padding: 15px 18px;
+    border-left: 5px solid #FF8C00;
+    font-style: italic;
+    margin: 10px 0;
+    transition: 0.3s ease;
+}
+.quote:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* Scroll animation (nếu muốn chạy tự động) */
+@keyframes scrollLeft {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .scroll-container { flex-direction: column; }
+  .scroll-content { animation: none; }
+  .content-box { width: 100%; margin-bottom: 20px; }
+}
+
+/* Nút đọc sách */
+.read-btn {
+    display:inline-block;
+    padding:12px 26px;
+    background:#ff4c4c;
+    color:#fff;
+    font-size:1.1em;
+    font-weight:600;
+    border-radius:6px;
+    text-decoration:none;
+    animation: buttonGlow 1.5s ease infinite alternate;
+    transition:0.3s;
+    margin-top: 20px;
+}
+.read-btn:hover {
+    background:#e33f3f;
+    transform: scale(1.07);
+    box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* Footer */
+footer {
+    text-align:center;
+    padding:20px 10px;
+    font-size:0.9em;
+    color:#ddd;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeSlideDown { from {opacity:0; transform: translateY(-40px);} to {opacity:1; transform: translateY(0);} }
+@keyframes fadeSlideUp { from {opacity:0; transform: translateY(40px);} to {opacity:1; transform: translateY(0);} }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes glowText { 0% {text-shadow:0 0 5px #ff4c4c;} 100% {text-shadow:0 0 20px #ff4c4c;} }
+@keyframes buttonGlow { 0% {box-shadow:0 0 10px #ff4c4c;} 100% {box-shadow:0 0 30px #ff4c4c;} }
+@keyframes scrollLeft {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Responsive */
+@media(max-width:768px){
+    header h1 { font-size:2.4em; }
+    .scroll-container {
+        flex-direction: column;
+        animation: none;
+    }
+    .content-box { width: 100%; margin-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Ngôi Làng Cổ Mộ</h1>
+    <p>Tác giả: Thục Linh</p>
+</header>
+
+<main>
+  <main>
+    <!-- Khu vực ảnh minh họa phía dưới header -->
+  <div class="author-img-container">
+    <img src="tacgia.jpg" alt="Ảnh tác giả / bìa sách phụ">
+  </div>
+  <!-- Hàng trên -->
+  <div class="scroll-container">
+    <div class="scroll-content">
+      <div class="content-box">
+        <h2>Tóm tắt nội dung</h2>
+        <p>Cuốn sách kể về cô gái thành phố tên Hoài, buộc phải chuyển về sống ở một ngôi làng cổ với những phong tục kỳ dị, nơi những hiện tượng tâm linh siêu nhiên xảy ra liên tục, làm xáo trộn cuộc sống và dần hé lộ bí mật kinh hoàng về ngôi làng, buộc Hoài phải tìm cách chống lại thế lực u ám, đồng thời khám phá những giá trị nhân văn sâu sắc về tình người và bản chất thiện ác.</p>
+      </div>
+      <div class="content-box">
+        <h2>Cảm nhận cá nhân</h2>
+        <p>Mình thấy đây là một cuốn sách rất thú vị với yếu tố hồi hộp – kinh dị xen lẫn cảm xúc nhân văn,mang đến cảm giác bí ẩn, ma muyễn, và đầy ám ảnh với không khí làng quê ma quái, những câu chuyện ma dị thường nhưng thấm đẫm tình người, khai thác sâu sắc tâm lý nhân vật và nỗi sợ hãi bản năng, khiến người đọc vừa sợ hãi vừa đồng cảm, đắm chìm trong thế giới siêu nhiên đầy lôi cuốn của những câu chuyện ma kinh dị Việt Nam, để lại nhiều suy ngẫm về sự sống, cái chết và những ký ức chưa bao giờ phai nhạt.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hàng dưới chạy ngược chiều -->
+  <div class="scroll-container">
+    <div class="scroll-content reverse">
+      <div class="content-box">
+        <h2>Thông tin thú vị</h2>
+        <p>-Tác giả Thục Linh: Bắt đầu viết từ 2017, cô là giáo viên Ngữ Văn, có niềm đam mê với Tarot và huyền học, khiến truyện có chiều sâu và sự ma mị hơn.</p>
+        <p>   - Không khí ám ảnh: Truyện xây dựng thành công không gian rùng rợn, u ám với sương mù dày đặc, cây cầu mục nát và những hình ảnh siêu nhiên ghê rợn, tạo cảm giác sợ hãi tột độ.</p>
+          <p> - Cốt truyện lôi cuốn: Từ những sự kiện nhỏ, Hoài dần khám phá ra những bí mật kinh hoàng của ngôi làng, khiến độc giả tò mò muốn biết làm sao cô có thể thoát khỏi cơn ác mộng.</p>
+          <p> - Độ phủ sóng: Truyện rất phổ biến trên mạng xã hội, được nhiều độc giả yêu thích và có cả các bài review, ngoại truyện, cho thấy sức hút lớn.</p>
+      </div>
+      <div class="content-box">
+        <h2>Trích dẫn hay</h2>
+        <div class="quote">“Bí ẩn trong ngôi làng cổ luôn khiến tâm hồn con người vừa sợ hãi vừa tò mò…”</div>
+        <div class="quote">“làn khói mờ đục lẩn khuất khắp con đường làng”</div>
+        <div class="quote">“bước vào cơn ác mộng dai dẳng”</div>
+        
+      </div>
+    </div>
+  </div>
+
+  <a class="read-btn" href="https://share.google/ineDKSLxzQ2S211G4" target="_blank">Đọc trên Wattpad / Thư Viện Sách</a>
+</main>
+<footer>
+    &copy; 2025 Web giới thiệu sách | Võ Thị Yến Chi
+</footer>
+
+</body>
+</html>
